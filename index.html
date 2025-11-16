@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1ndiafeed - Digital Pulse of India | Tech + Culture</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        /* Design System */
+        :root {
+            --color-saffron: #FF9933;
+            --color-green: #138808;
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-saffron-light: #FFB366;
+            --color-green-light: #1BAA0B;
+            --gradient-india: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+            --gradient-hero: linear-gradient(135deg, rgba(255, 153, 51, 0.1) 0%, rgba(19, 136, 8, 0.1) 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-black);
+            background: var(--color-white);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-india);
+            z-index: 10;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .feed-bar {
+            position: absolute;
+            height: 2px;
+            background: var(--gradient-india);
+            opacity: 0.3;
+            animation: feedScroll 8s linear infinite;
+        }
+
+        .feed-bar:nth-child(1) { top: 20%; width: 60%; animation-delay: 0s; }
+        .feed-bar:nth-child(2) { top: 40%; width: 80%; animation-delay: 2s; }
+        .feed-bar:nth-child(3) { top: 60%; width: 70%; animation-delay: 4s; }
+        .feed-bar:nth-child(4) { top: 80%; width: 90%; animation-delay: 6s; }
+
+        @keyframes feedScroll {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-india);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-white);
+            margin-right: 1rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-india);
+            border-radius: 22px;
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+
+        .brand-name {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: var(--gradient-india);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            text-shadow: 0 0 40px rgba(255, 153, 51, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 153, 51, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 153, 51, 0.8)); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 0 0 20px rgba(255, 153, 51, 0.2);
+        }
+
+        .tagline-separator {
+            display: inline-block;
+            width: 2px;
+            height: 20px;
+            background: var(--color-saffron);
+            margin: 0 1rem;
+            vertical-align: middle;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #333;
+            margin-bottom: 3rem;
+            font-weight: 500;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-india);
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--color-white);
+            color: var(--color-black);
+            border: 3px solid var(--color-saffron);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-saffron);
+            color: var(--color-white);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient-india);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #555;
+            margin-bottom: 4rem;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-white);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--gradient-hero);
+            border-radius: 20px;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: var(--color-saffron);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient-india);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-black);
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(to bottom, var(--color-white) 0%, rgba(255, 153, 51, 0.05) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-india);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-saffron);
+        }
+
+        .feature-card:nth-child(1) .feature-icon { background: linear-gradient(135deg, #FF9933, #FFB366); }
+        .feature-card:nth-child(2) .feature-icon { background: linear-gradient(135deg, #138808, #1BAA0B); }
+        .feature-card:nth-child(3) .feature-icon { background: linear-gradient(135deg, #FF9933, #138808); }
+        .feature-card:nth-child(4) .feature-icon { background: linear-gradient(135deg, #138808, #FF9933); }
+        .feature-card:nth-child(5) .feature-icon { background: linear-gradient(135deg, #FFB366, #1BAA0B); }
+        .feature-card:nth-child(6) .feature-icon { background: linear-gradient(135deg, #1BAA0B, #FFB366); }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-black);
+        }
+
+        .feature-description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-india);
+            color: var(--color-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section .section-title {
+            color: var(--color-white);
+            -webkit-text-fill-color: var(--color-white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-saffron);
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-black);
+            color: var(--color-white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-india);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-saffron);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 3rem;
+            }
+
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .tagline-separator {
+                display: block;
+                width: 40px;
+                height: 2px;
+                margin: 1rem auto;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .features-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #0A0E27 0%, #1A1F3A 100%);
+            color: var(--color-white);
+            padding: 5rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 153, 51, 0.3);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-saffron);
+            background: rgba(255, 153, 51, 0.1);
+            box-shadow: 0 10px 40px rgba(255, 153, 51, 0.3);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--gradient-india);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        /* Categories Section */
+        .categories {
+            background: linear-gradient(to bottom, rgba(255, 153, 51, 0.05) 0%, var(--color-white) 100%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card:hover::before {
+            opacity: 0.2;
+        }
+
+        .category-card:nth-child(1) { background: linear-gradient(135deg, #FF9933, #FFB366); }
+        .category-card:nth-child(2) { background: linear-gradient(135deg, #138808, #1BAA0B); }
+        .category-card:nth-child(3) { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); }
+        .category-card:nth-child(4) { background: linear-gradient(135deg, #4ECDC4, #7ED5CF); }
+        .category-card:nth-child(5) { background: linear-gradient(135deg, #FFE66D, #FFF099); }
+        .category-card:nth-child(6) { background: linear-gradient(135deg, #95E1D3, #B8EDE5); }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-desc {
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: var(--color-white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 2rem;
+            background: var(--gradient-hero);
+            border-radius: 15px;
+            border-left: 5px solid var(--color-saffron);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-md);
+            border-left-width: 8px;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-black);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, #FF9933 0%, #138808 100%);
+            color: var(--color-white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .newsletter .section-title {
+            color: var(--color-white);
+            -webkit-text-fill-color: var(--color-white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter .section-subtitle {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        .newsletter-btn {
+            padding: 1.2rem 3rem;
+            background: var(--color-black);
+            color: var(--color-white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .newsletter-btn:hover {
+            background: #1A1F3A;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .newsletter-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Enhanced Social Section */
+        .social-section {
+            background: linear-gradient(to bottom, var(--color-white) 0%, rgba(19, 136, 8, 0.05) 100%);
+        }
+
+        .social-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-card {
+            background: var(--color-white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .social-card:nth-child(1):hover { border-color: #E4405F; }
+        .social-card:nth-child(2):hover { border-color: #1DA1F2; }
+        .social-card:nth-child(3):hover { border-color: #FF0000; }
+        .social-card:nth-child(4):hover { border-color: #0088cc; }
+
+        .social-card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-platform {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--color-black);
+        }
+
+        .social-handle {
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .social-cta {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--gradient-india);
+            color: var(--color-white);
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-cta:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 3px solid var(--color-saffron);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: var(--color-saffron);
+            border-radius: 3px;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes scrollDot {
+            0% { top: 10px; opacity: 1; }
+            50% { top: 25px; opacity: 0.5; }
+            100% { top: 10px; opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="feed-bar"></div>
+            <div class="feed-bar"></div>
+            <div class="feed-bar"></div>
+            <div class="feed-bar"></div>
+        </div>
+        <div class="hero-content">
+            <div class="logo">
+                <div class="logo-icon">1</div>
+                <h1 class="brand-name">ndiafeed</h1>
+            </div>
+            <p class="tagline">
+                Digital Pulse of India
+                <span class="tagline-separator"></span>
+                Tech + Culture
+            </p>
+            <p class="hero-description">Empowering Youth with Trending News, Media &amp; Innovation</p>
+            <div class="cta-container">
+                <button class="btn btn-primary" onclick="scrollToSection('social')">Join the Revolution</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('features')">Explore Now</button>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('about')">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">Breaking Barriers | Bridging Culture &amp; Innovation</h2>
+            <p class="section-subtitle fade-in">Empowering Youth with Trending News, Media &amp; Innovation</p>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon">💪</div>
+                    <h3 class="value-title">Bold</h3>
+                    <p>Fearlessly breaking stories and pushing boundaries in digital media</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">🛡️</div>
+                    <h3 class="value-title">Trustworthy</h3>
+                    <p>Verified facts, authentic stories, and responsible journalism</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">🚀</div>
+                    <h3 class="value-title">Future-Ready</h3>
+                    <p>Embracing tomorrow's technology while celebrating today's culture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <h2 class="section-title fade-in">Our Impact</h2>
+            <p class="section-subtitle fade-in">Trusted by Millions Across India</p>
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number" data-target="1000000">0</div>
+                    <div class="stat-label">Engaged Youth</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Stories Covered</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Daily Updates</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Trusted Media</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Premium Features Showcase</h2>
+            <p class="section-subtitle fade-in">Everything You Need to Stay Ahead</p>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📰</div>
+                    <h3 class="feature-title">Breaking News</h3>
+                    <p class="feature-description">Latest trending stories from India delivered in real-time with authentic sources</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💻</div>
+                    <h3 class="feature-title">Tech Reviews</h3>
+                    <p class="feature-description">Cutting-edge technology insights, gadget reviews, and digital innovation coverage</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎭</div>
+                    <h3 class="feature-title">Cultural Stories</h3>
+                    <p class="feature-description">Indian heritage and modern culture blended with contemporary storytelling</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔥</div>
+                    <h3 class="feature-title">Viral Moments</h3>
+                    <p class="feature-description">Entertainment and trending media that captures the pulse of young India</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Innovation Hub</h3>
+                    <p class="feature-description">Startups and digital trends shaping India's entrepreneurial landscape</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Community</h3>
+                    <p class="feature-description">Connect with like-minded youth and join conversations that matter</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Media Insights</h3>
+                    <p class="feature-description">Deep analysis and perspectives on trending topics and news</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Trending Alerts</h3>
+                    <p class="feature-description">Real-time notifications on breaking news and viral content</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title fade-in">Content Categories</h2>
+            <p class="section-subtitle fade-in">Explore Your Interests</p>
+            <div class="categories-grid">
+                <div class="category-card fade-in">
+                    <div class="category-icon">📰</div>
+                    <h3 class="category-name">News</h3>
+                    <p class="category-desc">Breaking stories &amp; current affairs</p>
+                </div>
+                <div class="category-card fade-in">
+                    <div class="category-icon">💻</div>
+                    <h3 class="category-name">Tech</h3>
+                    <p class="category-desc">Innovation &amp; digital trends</p>
+                </div>
+                <div class="category-card fade-in">
+                    <div class="category-icon">🎭</div>
+                    <h3 class="category-name">Culture</h3>
+                    <p class="category-desc">Heritage &amp; traditions</p>
+                </div>
+                <div class="category-card fade-in">
+                    <div class="category-icon">🎬</div>
+                    <h3 class="category-name">Entertainment</h3>
+                    <p class="category-desc">Movies, music &amp; celebrities</p>
+                </div>
+                <div class="category-card fade-in">
+                    <div class="category-icon">🚀</div>
+                    <h3 class="category-name">Innovation</h3>
+                    <p class="category-desc">Startups &amp; entrepreneurs</p>
+                </div>
+                <div class="category-card fade-in">
+                    <div class="category-icon">🌟</div>
+                    <h3 class="category-name">Lifestyle</h3>
+                    <p class="category-desc">Fashion, food &amp; wellness</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="section-title fade-in">Why Join 1ndiafeed?</h2>
+            <p class="section-subtitle fade-in">Your Gateway to India's Digital Future</p>
+            <div class="benefits-grid">
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-text">Stay Ahead of Trends</div>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">✅</div>
+                    <div class="benefit-text">Trusted &amp; Verified Content</div>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">👨‍🎓</div>
+                    <div class="benefit-text">Youth-Centric Approach</div>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">💡</div>
+                    <div class="benefit-text">Tech-Forward Platform</div>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🇮🇳</div>
+                    <div class="benefit-text">Cultural Connection &amp; Pride</div>
+                </div>
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🚀</div>
+                    <div class="benefit-text">Daily Innovation Updates</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section" id="social">
+        <div class="container">
+            <h2 class="section-title fade-in">Connect With Us</h2>
+            <p class="section-subtitle fade-in">Join Our Growing Community</p>
+            <div class="social-cards">
+                <div class="social-card fade-in" onclick="openSocial('instagram')">
+                    <div class="social-card-icon">📷</div>
+                    <h3 class="social-platform">Instagram</h3>
+                    <p class="social-handle">@1ndiafeed</p>
+                    <span class="social-cta">Follow Now</span>
+                </div>
+                <div class="social-card fade-in" onclick="openSocial('twitter')">
+                    <div class="social-card-icon">🐦</div>
+                    <h3 class="social-platform">Twitter</h3>
+                    <p class="social-handle">@1ndiafeed</p>
+                    <span class="social-cta">Follow Now</span>
+                </div>
+                <div class="social-card fade-in" onclick="openSocial('youtube')">
+                    <div class="social-card-icon">📺</div>
+                    <h3 class="social-platform">YouTube</h3>
+                    <p class="social-handle">1ndiafeed</p>
+                    <span class="social-cta">Subscribe</span>
+                </div>
+                <div class="social-card fade-in" onclick="openSocial('telegram')">
+                    <div class="social-card-icon">💬</div>
+                    <h3 class="social-platform">Telegram</h3>
+                    <p class="social-handle">1ndiafeed</p>
+                    <span class="social-cta">Join Channel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <h2 class="section-title">📬 Subscribe to Our Newsletter</h2>
+            <p class="section-subtitle">Get Daily Updates Straight to Your Inbox</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe Now</button>
+            </form>
+            <div class="newsletter-benefits">
+                <div class="newsletter-benefit">✅ Daily News Digest</div>
+                <div class="newsletter-benefit">🚀 Exclusive Tech Insights</div>
+                <div class="newsletter-benefit">🎯 Trending Updates</div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>1ndiafeed</h3>
+                <p class="footer-tagline">Digital Pulse of India | Tech + Culture</p>
+                <p>Empowering the youth of India with authentic news, cutting-edge technology insights, and cultural stories that matter.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#cta">Join Us</a></li>
+                    <li><a href="#" onclick="alert('Contact: contact@1ndiafeed.com'); return false;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="openSocial('instagram'); return false;">Instagram: @1ndiafeed</a></li>
+                    <li><a href="#" onclick="openSocial('twitter'); return false;">Twitter: @1ndiafeed</a></li>
+                    <li><a href="#" onclick="openSocial('youtube'); return false;">YouTube: 1ndiafeed</a></li>
+                    <li><a href="#" onclick="openSocial('telegram'); return false;">Telegram: 1ndiafeed</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 1ndiafeed. All rights reserved. | Built for the tech-savvy youth of India</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Social media links
+        function openSocial(platform) {
+            const messages = {
+                instagram: 'Follow us on Instagram @1ndiafeed for daily updates!',
+                twitter: 'Follow us on Twitter @1ndiafeed for breaking news!',
+                youtube: 'Subscribe to our YouTube channel: 1ndiafeed',
+                telegram: 'Join our Telegram community: 1ndiafeed'
+            };
+            alert(messages[platform] || 'Connect with 1ndiafeed!');
+        }
+
+        // Newsletter submission
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert('🎉 Thank you for subscribing! Welcome to the 1ndiafeed family. Check your inbox at ' + email + ' for your first update!');
+            event.target.reset();
+        }
+
+        // Animated counter for stats
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (target >= 1000000) {
+                    element.textContent = (current / 1000000).toFixed(1) + 'M+';
+                } else if (target >= 10000) {
+                    element.textContent = (current / 1000).toFixed(0) + 'K+';
+                } else if (target === 100) {
+                    element.textContent = Math.floor(current) + '%';
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements and stat counters
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Special observer for stat counters
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                        entry.target.classList.add('counted');
+                        animateCounter(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => statObserver.observe(stat));
+        });
+    </script>
+</body>
+</html>
